@@ -323,7 +323,8 @@ def main() -> int:
     for name, (count, body) in rendered.items():
         out_path = RULES_DIR / f"{name}.list"
         out_path.write_text(body, encoding="utf-8")
-        print(f"[write] {out_path.relative_to(ROOT)}: {count} rules")
+        display_path = out_path.relative_to(ROOT) if out_path.is_relative_to(ROOT) else out_path
+        print(f"[write] {display_path}: {count} rules")
 
     return 0
 
