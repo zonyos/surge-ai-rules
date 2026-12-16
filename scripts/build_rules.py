@@ -142,6 +142,7 @@ PINNED: dict[str, list[tuple[str, str]]] = {
     "muse": [
         ("DOMAIN-SUFFIX", "atmeta.com"),
         ("DOMAIN-SUFFIX", "ecto1.ai"),
+        ("DOMAIN-SUFFIX", "hatch.club"),
         ("DOMAIN-SUFFIX", "llama.com"),
         ("DOMAIN-SUFFIX", "meta.ai"),
         ("DOMAIN-SUFFIX", "meta.com"),
@@ -157,7 +158,7 @@ MIN_COUNTS = {
     "claude": 10,
     "openai": 15,
     "gemini": 20,
-    "muse": 9,
+    "muse": 10,
 }
 
 HEADERS = {
@@ -264,6 +265,7 @@ def classify_skk_ai(rule: tuple[str, str]) -> str | None:
             k in val
             for k in (
                 "ecto1.ai",
+                "hatch.club",
                 "museai.com",
                 "metaaivm.com",
                 "metaaiusercontent.com",

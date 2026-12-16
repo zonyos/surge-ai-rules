@@ -226,6 +226,7 @@ class TestBuildRulesSafety(unittest.TestCase):
             self.assertIn("DOMAIN,claude-extra.example.com", claude_rules)
 
             self.assertIn("DOMAIN-SUFFIX,atmeta.com", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,hatch.club", muse_rules)
             self.assertIn("DOMAIN-SUFFIX,llama.com", muse_rules)
             self.assertIn("DOMAIN-SUFFIX,muse.ai", muse_rules)
             self.assertIn("DOMAIN-SUFFIX,ecto1.ai", muse_rules)
