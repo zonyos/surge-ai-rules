@@ -2,7 +2,9 @@
 # Auto-generated from skk.moe/ai.conf (Meta AI / Muse entries) + curated Muse/Meta AI domains.
 # Covers Muse app, Secure VM (metaaivm.com), sandbox/routing (ecto1.ai), assets (metaaiusercontent.com), and Meta auth (meta.com).
 
+DOMAIN-SUFFIX,atmeta.com
 DOMAIN-SUFFIX,ecto1.ai
+DOMAIN-SUFFIX,llama.com
 DOMAIN-SUFFIX,meta.ai
 DOMAIN-SUFFIX,meta.com
 DOMAIN-SUFFIX,metaaiusercontent.com

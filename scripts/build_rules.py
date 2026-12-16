@@ -140,7 +140,9 @@ PINNED: dict[str, list[tuple[str, str]]] = {
         ("DOMAIN-SUFFIX", "proactivebackend-pa.googleapis.com"),
     ],
     "muse": [
+        ("DOMAIN-SUFFIX", "atmeta.com"),
         ("DOMAIN-SUFFIX", "ecto1.ai"),
+        ("DOMAIN-SUFFIX", "llama.com"),
         ("DOMAIN-SUFFIX", "meta.ai"),
         ("DOMAIN-SUFFIX", "meta.com"),
         ("DOMAIN-SUFFIX", "metaaivm.com"),
@@ -155,7 +157,7 @@ MIN_COUNTS = {
     "claude": 10,
     "openai": 15,
     "gemini": 20,
-    "muse": 7,
+    "muse": 9,
 }
 
 HEADERS = {
@@ -258,7 +260,17 @@ def classify_skk_ai(rule: tuple[str, str]) -> str | None:
     ):
         return "gemini"
     if (
-        any(k in val for k in ("ecto1.ai", "museai.com", "metaaivm.com", "metaaiusercontent.com"))
+        any(
+            k in val
+            for k in (
+                "ecto1.ai",
+                "museai.com",
+                "metaaivm.com",
+                "metaaiusercontent.com",
+                "llama.com",
+                "atmeta.com",
+            )
+        )
         or val in {"muse.ai", "meta.ai"}
         or val.endswith(".muse.ai")
         or val.endswith(".meta.ai")
