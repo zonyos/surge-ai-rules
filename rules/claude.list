@@ -1,0 +1,15 @@
+# Surge Ruleset: Claude / Anthropic
+# Auto-generated from blackmatrix7/Claude.list + skk.moe/ai.conf (Claude entries) + official Anthropic domains.
+# Note: Anthropic IPv4 CIDR (160.79.104.0/21) stays in the main profile's IP rule section with no-resolve.
+
+DOMAIN,anthropic.auth0.com
+DOMAIN,cdn.usefathom.com
+DOMAIN,servd-anthropic-website.b-cdn.net
+DOMAIN-SUFFIX,anthropic.com
+DOMAIN-SUFFIX,clau.de
+DOMAIN-SUFFIX,claude.ai
+DOMAIN-SUFFIX,claude.com
+DOMAIN-SUFFIX,claude.gg
+DOMAIN-SUFFIX,claude.site
+DOMAIN-SUFFIX,claudemcpclient.com
+DOMAIN-SUFFIX,claudeusercontent.com
