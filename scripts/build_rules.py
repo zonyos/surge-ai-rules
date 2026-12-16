@@ -282,8 +282,15 @@ def main() -> int:
     fetched: dict[str, list[tuple[str, str]]] = {}
     for name, url in UPSTREAMS.items():
         text = fetch_text(url)
-        fetched[name] = parse_rules(text)
-        print(f"[fetch] {name}: {len(fetched[name])} candidate rules")
+        rules = parse_rules(text)
+        if not rules:
+            print(
+                f"[ERROR] upstream '{name}' ({url}) returned 0 valid rules; aborting to preserve existing rules.",
+                file=sys.stderr,
+            )
+            return 1
+        fetched[name] = rules
+        print(f"[fetch] {name}: {len(rules)} candidate rules")
 
     buckets: dict[str, list[tuple[str, str]]] = {
         k: list(v) for k, v in PINNED.items()
@@ -300,7 +307,7 @@ def main() -> int:
         if target:
             buckets[target].append(rule)
 
-    RULES_DIR.mkdir(parents=True, exist_ok=True)
+    rendered: dict[str, tuple[int, str]] = {}
     for name, raw_rules in buckets.items():
         norm = normalize_rules(raw_rules)
         if len(norm) < MIN_COUNTS[name]:
@@ -309,10 +316,14 @@ def main() -> int:
                 file=sys.stderr,
             )
             return 1
-        out_path = RULES_DIR / f"{name}.list"
         body = HEADERS[name] + "\n" + "\n".join(f"{rt},{v}" for rt, v in norm) + "\n"
+        rendered[name] = (len(norm), body)
+
+    RULES_DIR.mkdir(parents=True, exist_ok=True)
+    for name, (count, body) in rendered.items():
+        out_path = RULES_DIR / f"{name}.list"
         out_path.write_text(body, encoding="utf-8")
-        print(f"[write] {out_path.relative_to(ROOT)}: {len(norm)} rules")
+        print(f"[write] {out_path.relative_to(ROOT)}: {count} rules")
 
     return 0
 
