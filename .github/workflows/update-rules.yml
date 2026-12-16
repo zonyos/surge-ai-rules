@@ -1,6 +1,12 @@
 name: Update Surge AI Rulesets
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/build_rules.py'
+      - '.github/workflows/update-rules.yml'
   schedule:
     # Run daily at 04:17 UTC+8 (20:17 UTC)
     - cron: '17 20 * * *'
