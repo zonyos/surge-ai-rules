@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import build_rules  # noqa: E402
 
 
-RULE_FILES = ("apple-ai.list", "claude.list", "openai.list", "gemini.list")
+RULE_FILES = ("apple-ai.list", "claude.list", "openai.list", "gemini.list", "muse.list")
 
 
 def _make_handler(routes: dict[str, tuple[int, str]]):
@@ -64,7 +64,7 @@ def default_valid_routes() -> dict[str, tuple[int, str]]:
         ),
         "/skk_ai": (
             200,
-            "DOMAIN-SUFFIX,claude.ai\nDOMAIN-SUFFIX,openai.com\nDOMAIN-SUFFIX,gemini.google.com\n",
+            "DOMAIN-SUFFIX,claude.ai\nDOMAIN-SUFFIX,openai.com\nDOMAIN-SUFFIX,gemini.google.com\nDOMAIN-SUFFIX,meta.ai\nDOMAIN,hatch.ecto1.ai\n",
         ),
         "/bm7_claude": (200, "DOMAIN-SUFFIX,anthropic.com\nDOMAIN,claude-extra.example.com\n"),
         "/bm7_openai": (
@@ -211,6 +211,7 @@ class TestBuildRulesSafety(unittest.TestCase):
             openai_rules = rule_lines("openai.list")
             gemini_rules = rule_lines("gemini.list")
             claude_rules = rule_lines("claude.list")
+            muse_rules = rule_lines("muse.list")
 
             self.assertIn("DOMAIN,apple-ai-new.example.com", apple_rules)
             self.assertFalse(any("apps.mzstatic.com" in r for r in apple_rules))
@@ -223,6 +224,14 @@ class TestBuildRulesSafety(unittest.TestCase):
             self.assertFalse(any("apis.google.com" in r for r in gemini_rules))
 
             self.assertIn("DOMAIN,claude-extra.example.com", claude_rules)
+
+            self.assertIn("DOMAIN-SUFFIX,muse.ai", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,ecto1.ai", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,metaaivm.com", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,metaaiusercontent.com", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,meta.ai", muse_rules)
+            self.assertIn("DOMAIN-SUFFIX,meta.com", muse_rules)
+            self.assertNotIn("DOMAIN,hatch.ecto1.ai", muse_rules)  # collapsed under DOMAIN-SUFFIX,ecto1.ai
 
 
 if __name__ == "__main__":

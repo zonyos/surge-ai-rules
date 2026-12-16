@@ -1,0 +1,11 @@
+# Surge Ruleset: Meta Muse / Meta AI
+# Auto-generated from skk.moe/ai.conf (Meta AI / Muse entries) + curated Muse/Meta AI domains.
+# Covers Muse app, Secure VM (metaaivm.com), sandbox/routing (ecto1.ai), assets (metaaiusercontent.com), and Meta auth (meta.com).
+
+DOMAIN-SUFFIX,ecto1.ai
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,meta.com
+DOMAIN-SUFFIX,metaaiusercontent.com
+DOMAIN-SUFFIX,metaaivm.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.com

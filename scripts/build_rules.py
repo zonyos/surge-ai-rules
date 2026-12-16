@@ -139,6 +139,15 @@ PINNED: dict[str, list[tuple[str, str]]] = {
         ("DOMAIN-SUFFIX", "geller-pa.googleapis.com"),
         ("DOMAIN-SUFFIX", "proactivebackend-pa.googleapis.com"),
     ],
+    "muse": [
+        ("DOMAIN-SUFFIX", "ecto1.ai"),
+        ("DOMAIN-SUFFIX", "meta.ai"),
+        ("DOMAIN-SUFFIX", "meta.com"),
+        ("DOMAIN-SUFFIX", "metaaivm.com"),
+        ("DOMAIN-SUFFIX", "metaaiusercontent.com"),
+        ("DOMAIN-SUFFIX", "muse.ai"),
+        ("DOMAIN-SUFFIX", "museai.com"),
+    ],
 }
 
 MIN_COUNTS = {
@@ -146,6 +155,7 @@ MIN_COUNTS = {
     "claude": 10,
     "openai": 15,
     "gemini": 20,
+    "muse": 7,
 }
 
 HEADERS = {
@@ -168,6 +178,11 @@ HEADERS = {
         "# Surge Ruleset: Google Gemini / Antigravity / AI Studio / NotebookLM / Cloud Code Assist\n"
         "# Auto-generated from filtered blackmatrix7/Gemini.list + skk.moe/ai.conf (Google AI entries).\n"
         "# Excludes broad shared Google domains (apis.google.com, colab, developerprofiles).\n"
+    ),
+    "muse": (
+        "# Surge Ruleset: Meta Muse / Meta AI\n"
+        "# Auto-generated from skk.moe/ai.conf (Meta AI / Muse entries) + curated Muse/Meta AI domains.\n"
+        "# Covers Muse app, Secure VM (metaaivm.com), sandbox/routing (ecto1.ai), assets (metaaiusercontent.com), and Meta auth (meta.com).\n"
     ),
 }
 
@@ -242,6 +257,13 @@ def classify_skk_ai(rule: tuple[str, str]) -> str | None:
         )
     ):
         return "gemini"
+    if (
+        any(k in val for k in ("ecto1.ai", "museai.com", "metaaivm.com", "metaaiusercontent.com"))
+        or val in {"muse.ai", "meta.ai"}
+        or val.endswith(".muse.ai")
+        or val.endswith(".meta.ai")
+    ):
+        return "muse"
     return None
 
 
