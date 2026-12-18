@@ -1,0 +1,87 @@
+# Merge these sections into an existing Mihomo profile.
+# The local file must contain a proxies: list. Never commit it.
+# If reusing a provider, replace "example-pool" in each use list.
+proxy-providers:
+  example-pool:
+    type: file
+    path: ./private/nodes.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+      lazy: false
+
+# Fictional aliases only. Each backtick starts the next priority.
+# Choose your own node aliases and service assignments.
+proxy-groups:
+  - name: General
+    type: fallback
+    use: [example-pool]
+    filter: '^Alpha$`^Bravo$'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: false
+
+  - name: Pool-A
+    type: fallback
+    use: [example-pool]
+    filter: '^Charlie$`^Delta$'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: false
+
+  - name: Pool-B
+    type: fallback
+    use: [example-pool]
+    filter: '^Echo$`^Foxtrot$'
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    lazy: false
+
+rule-providers:
+  ai-apple-ai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zonyos/surge-ai-rules/main/rules/apple-ai.list
+    path: ./rulesets/ai-apple-ai.list
+    interval: 86400
+  ai-claude:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zonyos/surge-ai-rules/main/rules/claude.list
+    path: ./rulesets/ai-claude.list
+    interval: 86400
+  ai-openai:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zonyos/surge-ai-rules/main/rules/openai.list
+    path: ./rulesets/ai-openai.list
+    interval: 86400
+  ai-gemini:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zonyos/surge-ai-rules/main/rules/gemini.list
+    path: ./rulesets/ai-gemini.list
+    interval: 86400
+  ai-muse:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/zonyos/surge-ai-rules/main/rules/muse.list
+    path: ./rulesets/ai-muse.list
+    interval: 86400
+
+# Insert after LAN exceptions and before broader service or geographic rules.
+rules:
+  - RULE-SET,ai-apple-ai,Pool-B
+  - RULE-SET,ai-claude,Pool-A
+  - RULE-SET,ai-openai,Pool-A
+  - RULE-SET,ai-gemini,Pool-B
+  - RULE-SET,ai-muse,Pool-B
+  # Anthropic network, maintained separately from claude.list.
+  - IP-CIDR,160.79.104.0/21,Pool-A,no-resolve
+  # Retain the rest of your existing rules, including the final MATCH.
