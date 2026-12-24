@@ -1,0 +1,43 @@
+name: Update Surge domestic domain set
+on:
+  schedule:
+    - cron: '17 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-direct.yml'
+      - 'scripts/update_direct.py'
+      - 'domainsets/test_direct.py'
+      - 'domainsets/direct.txt'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-domestic-domain-set
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Test failure handling
+        run: python3 -B -m unittest -v domainsets.test_direct
+      - name: Download and validate the public domain set
+        run: python3 -B scripts/update_direct.py
+      - name: Publish only a changed snapshot
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- domainsets/direct.txt; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- domainsets/direct.txt
+          git commit -m "chore(domainsets): refresh validated domestic domains" -- domainsets/direct.txt
+          git push origin HEAD:main
