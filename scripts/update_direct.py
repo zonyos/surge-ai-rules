@@ -35,6 +35,20 @@ def matches(entries, host):
                                   for i in range(len(parts)))
 
 
+def deduplicate(data):
+    lines = data.decode("ascii").removesuffix("\n").split("\n")
+    seen = set()
+    unique = []
+    duplicates = []
+    for line in lines:
+        if line in seen:
+            duplicates.append(line)
+        else:
+            seen.add(line)
+            unique.append(line)
+    return ("\n".join(unique) + "\n").encode("ascii"), duplicates
+
+
 def validate(data, previous):
     if not data or len(data) > MAXIMUM_BYTES:
         raise ValueError("Invalid file size")
@@ -74,6 +88,11 @@ def update(target=TARGET):
         candidate = Path(tmp) / "direct.txt"
         download(candidate)
         data = candidate.read_bytes()
+        data, duplicates = deduplicate(data)
+        if duplicates:
+            print(f"Removed {len(duplicates)} duplicate entries: "
+                  + ", ".join(duplicates[:10]))
+            candidate.write_bytes(data)
         count = validate(data, previous)
         print(f"Validated {count} domains. SHA256 {hashlib.sha256(data).hexdigest()}")
         if target.read_bytes() != old:
