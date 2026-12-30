@@ -52,9 +52,14 @@ class DirectTests(unittest.TestCase):
         self.reject(self.old.replace(b"a.example", b"c.example").replace(b"b.example", b"d.example"))
 
     def test_format(self):
-        for entry in (b"<html>", b"*.example", b"bad..test", b".b.example",
+        for entry in (b"<html>", b"*.example", b"bad..test",
                       b"DOMAIN,example.com,DIRECT", b"127.0.0.1", b"x\x00.example", b".org"):
             self.reject(self.old.replace(b".a.example", entry))
+
+    def test_duplicates_removed(self):
+        duplicated = self.old + b".b.example\n"
+        self.assertFalse(self.attempt(duplicated))
+        self.assertEqual(self.path.read_bytes(), self.old)
 
     def test_required(self):
         for suffix in (b".cn", b".servicewechat.com", b".hunliji.com", b".ddnsto.com"):
